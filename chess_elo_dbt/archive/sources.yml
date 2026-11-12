@@ -1,3 +1,6 @@
+# Archived: the staging tables are now read from local fide_elo.duckdb.
+# Retained for historical column metadata.
+
 version: 2
 
 sources:

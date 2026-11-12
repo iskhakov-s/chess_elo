@@ -1,3 +1,7 @@
+{{ config(
+    pre_hook="attach '../fide_elo.duckdb' as local_fide_elo (read_only)"
+) }}
+
 {% set month_numbers = {
     'jan': 1,
     'feb': 2,
@@ -13,11 +17,10 @@
     'dec': 12
 } %}
 {% set type_3_periods = ['staging_01_jul', 'staging_01_oct', 'staging_02_apr'] %}
-{% set fide_sources = graph.sources.values() | selectattr('source_name', 'equalto', 'fide_elo') | list %}
+{% set fide_tables = fide_staging_tables() %}
 
 with fide_union as (
-{% for source_node in fide_sources %}
-    {% set table_name = source_node.name %}
+{% for table_name in fide_tables %}
     {% set year = table_name.split('_')[1] | int %}
     {% set month = month_numbers[table_name.split('_')[2]] %}
     {% if table_name == 'staging_01_jan' %}
@@ -131,7 +134,7 @@ with fide_union as (
         cast(null as boolean) as otit_sli,
         {% endif %}
         cast(if(trim(flag) like '%i%', 1, 0) as boolean) as inactive
-    from {{ source('fide_elo', table_name) }}
+    from local_fide_elo.main.{{ table_name }}
     {% if not loop.last %}
     union all
     {% endif %}
