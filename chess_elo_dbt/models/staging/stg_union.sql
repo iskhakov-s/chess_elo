@@ -39,7 +39,7 @@ with olimpbase as (
         cast(null as boolean) as otit_sli,
         cast(null as boolean) as inactive
     from {{ ref('stg_olimpbase_new_ids') }}
-    where period<'2001-01-01'
+    where period < '2001-01-01'
 ),
 
 fide as (
@@ -86,9 +86,14 @@ with_birthday as (
             when regexp_full_match(birthday, '\d{4}\.\d{2}\.\d{2}')
                 then try_strptime(birthday, '%Y.%m.%d')
             when regexp_full_match(birthday, '\d{2}\.\d{2}\.\d{2}')
-                then try_strptime(birthday, '%d.%m.%y')
+                then
+                    try_strptime(
+                        birthday[:6] || '19' || birthday[7:], '%d.%m.%Y'
+                    )
             when regexp_full_match(birthday, '\d{2}\.\d{2}\.\d{4}')
                 then try_strptime(birthday, '%d.%m.%Y')
+            when birthday = '0000'
+                then null
             when regexp_full_match(birthday, '\d{4}')
                 then try_strptime(birthday || '.01.01', '%Y.%m.%d')
             when regexp_full_match(birthday, '\d{4}\.xx\.xx')
@@ -105,7 +110,10 @@ with_birthday as (
             when regexp_full_match(birthday, '\d{4}\.\d{2}\.\d{2}')
                 then try_strptime(birthday, '%Y.%m.%d') is not null
             when regexp_full_match(birthday, '\d{2}\.\d{2}\.\d{2}')
-                then try_strptime(birthday, '%d.%m.%y') is not null
+                then
+                    try_strptime(
+                        birthday[:6] || '19' || birthday[7:], '%d.%m.%Y'
+                    ) is not null
             when regexp_full_match(birthday, '\d{2}\.\d{2}\.\d{4}')
                 then try_strptime(birthday, '%d.%m.%Y') is not null
             else false
