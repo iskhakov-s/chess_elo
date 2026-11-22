@@ -11,3 +11,4 @@ chess_elo.Rproj
 .env
 fide_elo.duckdb*
 logs/
+.github/

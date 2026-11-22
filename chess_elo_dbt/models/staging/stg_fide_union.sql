@@ -1,4 +1,5 @@
 {{ config(
+    static_analysis='off',
     pre_hook="attach '../fide_elo.duckdb' as local_fide_elo (read_only)"
 ) }}
 
