@@ -1,14 +1,27 @@
-with union_periods_with_previous as (
+with periods as (
     select
-        id,
         period,
-        min(name) as name,
-        lag(period) over (
-            partition by id
-            order by period
-        ) as previous_period
-    from {{ ref('stg_union') }}
-    group by id, period
+        row_number() over (order by period) as period_index
+    from (
+        select distinct period
+        from {{ ref('stg_union') }}
+    )
+),
+
+union_periods_with_previous as (
+    select
+        unioned.id,
+        unioned.period,
+        min(unioned.name) as name,
+        periods.period_index,
+        lag(periods.period_index) over (
+            partition by unioned.id
+            order by unioned.period
+        ) as previous_period_index
+    from {{ ref('stg_union') }} unioned
+    inner join periods
+        using (period)
+    group by unioned.id, unioned.period, periods.period_index
 ),
 
 union_periods as (
@@ -17,8 +30,8 @@ union_periods as (
         period,
         name,
         case
-            when previous_period is null then 1
-            when period <> cast(previous_period + interval '1 month' as date) then 1
+            when previous_period_index is null then 1
+            when period_index <> previous_period_index + 1 then 1
             else 0
         end as starts_session
     from union_periods_with_previous
@@ -31,6 +44,7 @@ collision_periods as (
     from {{ ref('stg_name_collisions') }}
     where partial_match = false
       and similarity < 0.5
+      and period >= date '2001-01-01'
 ),
 
 session_events as (
