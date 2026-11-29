@@ -5,7 +5,7 @@ import csv
 import os
 from mpi4py import MPI
 
-import mpi_logging
+import import_pipeline.mpi_logging as mpi_logging
 
 FIDE_CSV_DIR = "fide_historical_ratings_formatted"
 # secondary directory used to make edits and formatting changes to the CSV files without affecting the original files in FIDE_CSV_DIR

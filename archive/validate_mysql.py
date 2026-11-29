@@ -4,8 +4,8 @@ from dotenv import load_dotenv
 import mysql.connector
 
 import helper
-from mpi_logging import *
-import mpi_logging
+from import_pipeline.mpi_logging import *
+import import_pipeline.mpi_logging as mpi_logging
 from helper import get_table_data, FIDE_CSV_DIR, FIDE_CSV_DIR_2, find_optimal_split
 
 

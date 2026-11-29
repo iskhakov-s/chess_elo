@@ -1,9 +1,9 @@
 import logging
-import helper
+import import_pipeline.helper as helper
 import duckdb
 from string import Template
 
-from mpi_logging import log_setup
+from import_pipeline.mpi_logging import log_setup
 
 
 INSERT_INTO_STRINGS = {

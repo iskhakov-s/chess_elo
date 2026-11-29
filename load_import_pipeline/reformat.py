@@ -3,10 +3,10 @@ import os
 import csv
 from mpi4py import MPI
 import numpy as np
-import helper
-from mpi_logging import mpi_log
-from helper import FIDE_CSV_DIR, FIDE_CSV_DIR_2
-import mpi_logging
+import import_pipeline.helper as helper
+from import_pipeline.mpi_logging import mpi_log
+from import_pipeline.helper import FIDE_CSV_DIR, FIDE_CSV_DIR_2
+import import_pipeline.mpi_logging as mpi_logging
 
 """ Reformats the original files and writes them to FIDE_CSV_DIR_2. 
 Specifically, it removes blank rows and removes the first two characters from each row of the CSV files where there is filler.

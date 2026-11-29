@@ -2,9 +2,9 @@ import os
 import duckdb
 import logging
 
-from helper import FIDE_CSV_DIR, FIDE_CSV_DIR_2
-import helper
-import mpi_logging
+from import_pipeline.helper import FIDE_CSV_DIR, FIDE_CSV_DIR_2
+import import_pipeline.helper as helper
+import import_pipeline.mpi_logging as mpi_logging
 
 MONTHS = {
     1: "jan",

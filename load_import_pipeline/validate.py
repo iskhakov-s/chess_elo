@@ -3,9 +3,9 @@ import os
 import csv
 import logging
 
-from helper import FIDE_CSV_DIR, FIDE_CSV_DIR_2
-import helper
-from mpi_logging import log_setup
+from import_pipeline.helper import FIDE_CSV_DIR, FIDE_CSV_DIR_2
+import import_pipeline.helper as helper
+from import_pipeline.mpi_logging import log_setup
 
 def validate_row_counts(month_names: list[dict[str, str]] = None):
     log_setup("validate_row_counts")
